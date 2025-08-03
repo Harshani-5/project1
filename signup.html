@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sign Up</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="form-box">
+    <h1>Sign Up</h1>
+    <form onsubmit="handleSignUp(event)">
+      <input type="text" id="firstName" placeholder="First Name" required>
+      <input type="text" id="lastName" placeholder="Last Name" required>
+      <input type="email" id="email" placeholder="Email" required>
+      <input type="password" id="password" placeholder="Password" required>
+      <input type="password" id="confirmPassword" placeholder="Confirm Password" required>
+
+      <select id="role" required>
+        <option value="">Select Role</option>
+        <option value="customer">Customer</option>
+        <option value="delivery">Delivery Person</option>
+        <option value="admin">Admin</option>
+      </select>
+
+      <button type="submit" class="login-btn">Create Account</button>
+    </form>
+  </div>
+
+  <script>
+    function handleSignUp(event) {
+      event.preventDefault();
+
+      const firstName = document.getElementById("firstName").value.trim();
+      const lastName = document.getElementById("lastName").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+      const confirm = document.getElementById("confirmPassword").value;
+      const role = document.getElementById("role").value;
+
+      if (!role) {
+        alert("Please select a role.");
+        return;
+      }
+
+      if (password !== confirm) {
+        alert("Passwords do not match!");
+        return;
+      }
+
+      const user = { firstName, lastName, email, password, role };
+      localStorage.setItem("registeredUser", JSON.stringify(user));
+      alert("Account created! Please login.");
+      window.location.href = "index.html";
+    }
+  </script>
+</body>
+</html>
+
+

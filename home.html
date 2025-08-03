@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Savoro Home</title>
+  <style>
+    /* Background + body */
+    body {
+      font-family: 'Poppins', sans-serif;
+      padding: 20px;
+      margin: 0;
+      text-align: center;
+      background:
+        linear-gradient(to right, rgba(226, 65, 130, 0.7), rgba(255, 255, 255, 0.7)),
+        url('https://i.pinimg.com/736x/50/aa/b2/50aab2b0d52a523d47f394417e60aef9.jpg') no-repeat center center fixed;
+      background-size: cover;
+      color: #3c0202;
+      user-select: none;
+    }
+
+    h1 {
+      margin-bottom: 10px;
+      color: #bd10e4;
+    }
+
+    /* Filters */
+    .filters {
+      margin-bottom: 25px;
+    }
+    .filters select {
+      padding: 8px 12px;
+      font-size: 16px;
+      margin: 0 10px 10px 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      cursor: pointer;
+    }
+
+    /* Categories */
+    .categories {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .category {
+      background-color: rgba(255, 255, 255, 0.85);
+      padding: 20px;
+      border-radius: 12px;
+      width: 240px;
+      box-shadow: 0 0 12px rgba(0,0,0,0.1);
+      text-align: left;
+      transition: transform 0.2s ease;
+    }
+    .category:hover {
+      transform: scale(1.05);
+    }
+    .category h2 {
+      color: #d10057;
+      font-size: 20px;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .category ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .category ul li {
+      margin: 8px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 500;
+    }
+
+    .price {
+      color: #d10057;
+      font-weight: 600;
+      margin-left: 10px;
+    }
+
+    button.add-btn {
+      background-color: #d10057;
+      border: none;
+      color: white;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+      margin-left: 10px;
+      transition: background-color 0.2s ease;
+    }
+    button.add-btn:hover {
+      background-color: #a00044;
+    }
+
+    /* Cart */
+    #cart {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 10px;
+      width: 320px;
+      max-height: 80vh;
+      overflow-y: auto;
+      box-shadow: 0 0 15px rgba(0,0,0,0.15);
+      font-family: 'Poppins', sans-serif;
+      text-align: left;
+      z-index: 9999;
+      padding: 15px;
+      border: 1px solid #ccc;
+    }
+    #cart h3 {
+      margin-top: 0;
+      color: #d10057;
+      text-align: center;
+    }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .cart-item input {
+      width: 45px;
+      margin: 0 5px;
+      font-size: 14px;
+      padding: 3px 5px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      text-align: center;
+    }
+    .cart-item-remove {
+      background: none;
+      border: none;
+      color: #d10057;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 20px;
+      line-height: 1;
+      padding: 0 5px;
+    }
+    #cart-total {
+      font-weight: 700;
+      margin-top: 15px;
+      text-align: right;
+      color: #d10057;
+      font-size: 18px;
+    }
+    #checkout-btn {
+      margin-top: 20px;
+      width: 100%;
+      background-color: #d10057;
+      color: white;
+      border: none;
+      padding: 12px;
+      cursor: pointer;
+      border-radius: 8px;
+      font-size: 16px;
+      transition: background-color 0.3s ease;
+    }
+    #checkout-btn:hover {
+      background-color: #a00044;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Welcome to Savoro!</h1>
+
+  <div class="filters">
+    <select id="filter-cuisine">
+      <option value="">All Cuisines</option>
+      <option value="sri-lankan">Sri Lankan</option>
+      <option value="indian">Indian</option>
+      <option value="chinese">Chinese</option>
+      <option value="japanese">Japanese</option>
+    </select>
+
+    <select id="filter-meal">
+      <option value="">All Meals</option>
+      <option value="breakfast">Breakfast</option>
+      <option value="lunch">Lunch</option>
+      <option value="dinner">Dinner</option>
+      <option value="snacks">Snacks</option>
+    </select>
+
+    <select id="filter-veg">
+      <option value="">All Types</option>
+      <option value="vegetarian">Vegetarian</option>
+      <option value="non-vegetarian">Non-Vegetarian</option>
+    </select>
+  </div>
+
+  <div class="categories">
+
+    <!-- Sri Lankan -->
+    <div class="category" data-cuisine="sri-lankan" data-meal="lunch" data-veg="non-vegetarian">
+      <h2>🇱🇰 Sri Lankan Foods</h2>
+      <ul>
+        <li>
+          Kottu
+          <span>
+            <span class="price">Rs. 350</span>
+            <button class="add-btn" data-name="Kottu" data-price="350">Add</button>
+          </span>
+        </li>
+        <li>
+          Hoppers
+          <span>
+            <span class="price">Rs. 200</span>
+            <button class="add-btn" data-name="Hoppers" data-price="200">Add</button>
+          </span>
+        </li>
+        <li>
+          Rice & Curry
+          <span>
+            <span class="price">Rs. 400</span>
+            <button class="add-btn" data-name="Rice & Curry" data-price="400">Add</button>
+          </span>
+        </li>
+        <li>
+          Pol Sambol
+          <span>
+            <span class="price">Rs. 100</span>
+            <button class="add-btn" data-name="Pol Sambol" data-price="100">Add</button>
+          </span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Indian -->
+    <div class="category" data-cuisine="indian" data-meal="dinner" data-veg="non-vegetarian">
+      <h2>🇮🇳 Indian Foods</h2>
+      <ul>
+        <li>
+          Biryani
+          <span>
+            <span class="price">Rs. 450</span>
+            <button class="add-btn" data-name="Biryani" data-price="450">Add</button>
+          </span>
+        </li>
+        <li>
+          Butter Chicken
+          <span>
+            <span class="price">Rs. 550</span>
+            <button class="add-btn" data-name="Butter Chicken" data-price="550">Add</button>
+          </span>
+        </li>
+        <li>
+          Dosa
+          <span>
+            <span class="price">Rs. 300</span>
+            <button class="add-btn" data-name="Dosa" data-price="300">Add</button>
+          </span>
+        </li>
+        <li>
+          Paneer Tikka
+          <span>
+            <span class="price">Rs. 400</span>
+            <button class="add-btn" data-name="Paneer Tikka" data-price="400">Add</button>
+          </span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Chinese -->
+    <div class="category" data-cuisine="chinese" data-meal="lunch" data-veg="vegetarian">
+      <h2>🇨🇳 Chinese Foods</h2>
+      <ul>
+        <li>
+          Fried Rice
+          <span>
+            <span class="price">Rs. 350</span>
+            <button class="add-btn" data-name="Fried Rice" data-price="350">Add</button>
+          </span>
+        </li>
+        <li>
+          Dumplings
+          <span>
+            <span class="price">Rs. 400</span>
+            <button class="add-btn" data-name="Dumplings" data-price="400">Add</button>
+          </span>
+        </li>
+        <li>
+          Sweet & Sour Chicken
+          <span>
+            <span class="price">Rs. 600</span>
+            <button class="add-btn" data-name="Sweet & Sour Chicken" data-price="600">Add</button>
+          </span>
+        </li>
+        <li>
+          Chow Mein
+          <span>
+            <span class="price">Rs. 350</span>
+            <button class="add-btn" data-name="Chow Mein" data-price="350">Add</button>
+          </span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Japanese -->
+    <div class="category" data-cuisine="japanese" data-meal="snacks" data-veg="non-vegetarian">
+      <h2>🇯🇵 Japanese Foods</h2>
+      <ul>
+        <li>
+          Sushi
+          <span>
+            <span class="price">Rs. 900</span>
+            <button class="add-btn" data-name="Sushi" data-price="900">Add</button>
+          </span>
+        </li>
+        <li>
+          Ramen
+          <span>
+            <span class="price">Rs. 850</span>
+            <button class="add-btn" data-name="Ramen" data-price="850">Add</button>
+          </span>
+        </li>
+        <li>
+          Tempura
+          <span>
+            <span class="price">Rs. 800</span>
+            <button class="add-btn" data-name="Tempura" data-price="800">Add</button>
+          </span>
+        </li>
+        <li>
+          Okonomiyaki
+          <span>
+            <span class="price">Rs. 750</span>
+            <button class="add-btn" data-name="Okonomiyaki" data-price="750">Add</button>
+          </span>
+        </li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- Cart -->
+  <div id="cart">
+    <h3>Your Cart</h3>
+    <div id="cart-items"><p>Your cart is empty.</p></div>
+    <div id="cart-total"></div>
+    <button id="checkout-btn" style="display:none;">Checkout</button>
+  </div>
+
+  <script>
+    const cart = {};
+    const cartItems = document.getElementById('cart-items');
+    const cartTotal = document.getElementById('cart-total');
+    const checkoutBtn = document.getElementById('checkout-btn');
+
+    // Add to cart buttons
+    document.querySelectorAll('.add-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const name = btn.dataset.name;
+        const price = parseFloat(btn.dataset.price);
+
+        if(cart[name]) {
+          cart[name].qty++;
+        } else {
+          cart[name] = { price: price, qty: 1 };
+        }
+        updateCart();
+      });
+    });
+
+    function updateCart() {
+      cartItems.innerHTML = '';
+      let total = 0;
+      const keys = Object.keys(cart);
+      if(keys.length === 0) {
+        cartItems.innerHTML = '<p>Your cart is empty.</p>';
+        cartTotal.textContent = '';
+        checkoutBtn.style.display = 'none';
+        return;
+      }
+
+      keys.forEach(itemName => {
+        const item = cart[itemName];
+        total += item.price * item.qty;
+
+        const div = document.createElement('div');
+        div.className = 'cart-item';
+
+        const nameSpan = document.createElement('span');
+        nameSpan.textContent = itemName;
+
+        const qtyInput = document.createElement('input');
+        qtyInput.type = 'number';
+        qtyInput.min = 1;
+        qtyInput.value = item.qty;
+        qtyInput.addEventListener('change', e => {
+          let val = parseInt(e.target.value);
+          if(isNaN(val) || val < 1) val = 1;
+          cart[itemName].qty = val;
+          updateCart();
+        });
+
+        const priceSpan = document.createElement('span');
+        priceSpan.textContent = `Rs. ${item.price * item.qty}`;
+
+        const removeBtn = document.createElement('button');
+        removeBtn.className = 'cart-item-remove';
+        removeBtn.title = 'Remove item';
+        removeBtn.textContent = '×';
+        removeBtn.addEventListener('click', () => {
+          delete cart[itemName];
+          updateCart();
+        });
+
+        div.appendChild(nameSpan);
+        div.appendChild(qtyInput);
+        div.appendChild(priceSpan);
+        div.appendChild(removeBtn);
+
+        cartItems.appendChild(div);
+      });
+
+      cartTotal.textContent = `Total: Rs. ${total.toFixed(2)}`;
+      checkoutBtn.style.display = 'block';
+    }
+
+    checkoutBtn.addEventListener('click', () => {
+      // Redirect to order tracking or confirmation page
+      window.location.href = 'order-tracking.html';
+    });
+
+    // Filters
+    const filterCuisine = document.getElementById('filter-cuisine');
+    const filterMeal = document.getElementById('filter-meal');
+    const filterVeg = document.getElementById('filter-veg');
+    const categories = document.querySelectorAll('.category');
+
+    function filterCategories() {
+      const cuisineVal = filterCuisine.value.toLowerCase();
+      const mealVal = filterMeal.value.toLowerCase();
+      const vegVal = filterVeg.value.toLowerCase();
+
+      categories.forEach(cat => {
+        const catCuisine = cat.dataset.cuisine.toLowerCase();
+        const catMeal = cat.dataset.meal.toLowerCase();
+        const catVeg = cat.dataset.veg.toLowerCase();
+
+        const show =
+          (cuisineVal === '' || catCuisine === cuisineVal) &&
+          (mealVal === '' || catMeal === mealVal) &&
+          (vegVal === '' || catVeg === vegVal);
+
+        cat.style.display = show ? 'block' : 'none';
+      });
+    }
+
+    filterCuisine.addEventListener('change', filterCategories);
+    filterMeal.addEventListener('change', filterCategories);
+    filterVeg.addEventListener('change', filterCategories);
+
+    // Show all categories initially
+    filterCategories();
+
+  </script>
+</body>
+</html>

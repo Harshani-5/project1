@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Login - Savoro</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lobster&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    /* Basic Reset */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f9f9f9;
+      color: #333;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0 20px;
+    }
+
+    /* Navbar */
+    .navbar {
+      width: 100%;
+      background-color: white;
+      border-bottom: 2px solid #d10057;
+      position: relative;
+      z-index: 10000;
+    }
+
+    .navbar-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-family: 'Lobster', cursive;
+      font-size: 28px;
+      color: #d10057;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .nav-menu {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+
+    .nav-menu li a {
+      text-decoration: none;
+      color: #d10057;
+      font-weight: 600;
+      font-size: 16px;
+      transition: color 0.3s ease;
+    }
+
+    .nav-menu li a:hover {
+      color: #a00044;
+    }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      gap: 5px;
+    }
+
+    .hamburger .bar {
+      height: 3px;
+      width: 25px;
+      background-color: #d10057;
+      border-radius: 2px;
+      transition: 0.3s;
+    }
+
+    .hamburger.active .bar:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.active .bar:nth-child(1) {
+      transform: translateY(8px) rotate(45deg);
+    }
+
+    .hamburger.active .bar:nth-child(3) {
+      transform: translateY(-8px) rotate(-45deg);
+    }
+
+    /* Mobile nav menu */
+    @media (max-width: 768px) {
+      .nav-menu {
+        position: fixed;
+        top: 60px;
+        right: -100%;
+        background-color: white;
+        width: 220px;
+        height: calc(100vh - 60px);
+        flex-direction: column;
+        padding: 20px;
+        box-shadow: 0 0 15px rgba(0, 0, 0, 0.15);
+        transition: right 0.3s ease;
+        z-index: 1000;
+        overflow-y: auto;
+      }
+      .nav-menu.active {
+        right: 0;
+      }
+      .hamburger {
+        display: flex;
+      }
+    }
+
+    /* Food menu toggle button */
+    .show-food-btn {
+      margin-top: 20px;
+      padding: 8px 15px;
+      background-color: #d10057;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      width: 100%;
+      text-align: center;
+      font-size: 16px;
+      transition: background-color 0.3s ease;
+    }
+
+    .show-food-btn:hover {
+      background-color: #a00044;
+    }
+
+    /* Mini food menu */
+    .mini-food-menu {
+      margin-top: 15px;
+      background: #ffe6f0;
+      border-radius: 10px;
+      padding: 15px;
+      display: none;
+      font-weight: 600;
+      color: #d10057;
+    }
+
+    .mini-food-menu ul {
+      list-style: none;
+    }
+
+    .mini-food-menu ul li {
+      padding: 8px 0;
+      border-bottom: 1px solid #d10057;
+    }
+
+    .mini-food-menu ul li:last-child {
+      border-bottom: none;
+    }
+
+    /* Login container */
+    .login-container {
+      margin-top: 40px;
+      max-width: 400px;
+      width: 100%;
+      background: white;
+      padding: 30px 30px 40px;
+      border-radius: 12px;
+      box-shadow: 0 0 20px rgba(209, 0, 87, 0.15);
+      text-align: center;
+    }
+
+    .login-header h1 {
+      font-family: 'Lobster', cursive;
+      color: #d10057;
+      margin-bottom: 8px;
+    }
+
+    .login-header p {
+      color: #666;
+      margin-bottom: 25px;
+      font-weight: 500;
+    }
+
+    .form-group {
+      text-align: left;
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #d10057;
+    }
+
+    input[type="email"],
+    input[type="password"] {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1.8px solid #d10057;
+      font-size: 16px;
+      outline: none;
+      transition: border-color 0.3s ease;
+    }
+
+    input[type="email"]:focus,
+    input[type="password"]:focus {
+      border-color: #a00044;
+    }
+
+    .password-group {
+      position: relative;
+    }
+
+    .password-input {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .toggle-password {
+      background: none;
+      border: none;
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+      color: #d10057;
+      font-size: 18px;
+    }
+
+    .forgot-password {
+      display: block;
+      margin-top: 8px;
+      font-size: 14px;
+      text-decoration: none;
+      color: #a00044;
+      font-weight: 600;
+    }
+
+    .forgot-password:hover {
+      text-decoration: underline;
+    }
+
+    .or-divider {
+      margin: 25px 0;
+      font-weight: 600;
+      color: #d10057;
+      position: relative;
+    }
+
+    .or-divider span {
+      background: white;
+      padding: 0 15px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .or-divider::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: #d10057;
+      transform: translateY(-50%);
+      z-index: 0;
+    }
+
+    .social-icons {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      margin-bottom: 25px;
+    }
+
+    .social-icon img {
+      width: 36px;
+      height: 36px;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    .social-icon img:hover {
+      transform: scale(1.1);
+    }
+
+    .login-btn {
+      background-color: #d10057;
+      border: none;
+      color: white;
+      width: 100%;
+      padding: 14px 0;
+      font-size: 18px;
+      font-weight: 600;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .login-btn:hover {
+      background-color: #a00044;
+    }
+
+    .signup-link {
+      margin-top: 20px;
+      font-weight: 600;
+    }
+
+    .signup-link a {
+      color: #d10057;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .signup-link a:hover {
+      text-decoration: underline;
+    }
+
+    .microsoft-store {
+      margin-top: 30px;
+      color: #d10057;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.06em;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="navbar-container">
+      <a href="index.html" class="logo">Savoro</a>
+      <ul class="nav-menu">
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+
+        <!-- Food menu toggle button for mobile -->
+        <li>
+          <button class="show-food-btn" id="toggleFoodMenuBtn" type="button">
+            Show Popular Foods
+          </button>
+        </li>
+      </ul>
+      <div class="hamburger" aria-label="Toggle menu" role="button" tabindex="0">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </div>
+    </div>
+    <!-- Mini food menu -->
+    <div class="mini-food-menu" id="miniFoodMenu">
+      <ul>
+        <li>Kottu - Rs. 350</li>
+        <li>Hoppers - Rs. 200</li>
+        <li>Biryani - Rs. 450</li>
+        <li>Fried Rice - Rs. 350</li>
+        <li>Sushi - Rs. 900</li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Login Container -->
+  <div class="login-container">
+    <div class="login-header">
+      <h1>Welcome Back!</h1>
+      <p>Login to access your account and start ordering</p>
+    </div>
+
+    <form id="loginForm">
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" placeholder="Enter your email" required />
+      </div>
+
+      <div class="form-group password-group">
+        <label for="password">Password</label>
+        <div class="password-input">
+          <input type="password" id="password" placeholder="Enter your password" required />
+          <button type="button" class="toggle-password" aria-label="Show password">
+            <i class="fas fa-eye"></i>
+          </button>
+        </div>
+        <a href="forgot-password.html" class="forgot-password">Forgot your password?</a>
+      </div>
+
+      <div class="or-divider">
+        <span>OR</span>
+      </div>
+
+      <div class="social-icons">
+        <div class="social-icon">
+          <img src="https://cdn-icons-png.flaticon.com/512/2991/2991148.png" alt="Google" />
+        </div>
+        <div class="social-icon">
+          <img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="Facebook" />
+        </div>
+        <div class="social-icon">
+          <img src="https://cdn-icons-png.flaticon.com/512/2111/2111432.png" alt="Apple" />
+        </div>
+      </div>
+
+      <button type="submit" class="login-btn">Login</button>
+    </form>
+
+    <div class="signup-link">
+      Don't have an account? <a href="signup.html">Sign up</a>
+    </div>
+
+    <div class="microsoft-store">Microsoft Store</div>
+  </div>
+
+  <script>
+    // Toggle password visibility
+    const togglePassword = document.querySelector('.toggle-password');
+    const passwordInput = document.getElementById('password');
+
+    togglePassword.addEventListener('click', function () {
+      const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+      passwordInput.setAttribute('type', type);
+      this.querySelector('i').classList.toggle('fa-eye-slash');
+      this.querySelector('i').classList.toggle('fa-eye');
+    });
+
+    // Form submission (redirect to home.html)
+    document.getElementById('loginForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value.trim();
+
+      if (!email || !password) {
+        alert('Please fill in all fields');
+        return;
+      }
+
+      // ✅ Redirect to home.html after login
+      window.location.href = 'home.html';
+    });
+
+    // Mobile nav toggle
+    const hamburger = document.querySelector('.hamburger');
+    const navMenu = document.querySelector('.nav-menu');
+
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('active');
+      navMenu.classList.toggle('active');
+    });
+
+    // Close mobile menu when clicking a nav link
+    document.querySelectorAll('.nav-menu a').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('active');
+        navMenu.classList.remove('active');
+      });
+    });
+
+    // Toggle mini food menu
+    const toggleFoodMenuBtn = document.getElementById('toggleFoodMenuBtn');
+    const miniFoodMenu = document.getElementById('miniFoodMenu');
+
+    toggleFoodMenuBtn.addEventListener('click', () => {
+      if (miniFoodMenu.style.display === 'block') {
+        miniFoodMenu.style.display = 'none';
+        toggleFoodMenuBtn.textContent = 'Show Popular Foods';
+      } else {
+        miniFoodMenu.style.display = 'block';
+        toggleFoodMenuBtn.textContent = 'Hide Popular Foods';
+      }
+    });
+  </script>
+</body>
+</html>
+
+
